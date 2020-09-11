@@ -15,3 +15,9 @@
 3. After you've enabled the API, click on Credentials on the newly opened Google Sheets API Window, and click on "Create Credentials" on the top bar, and then click on "Service account".
 ![Creating Service Account](https://i.imgur.com/CEG9N3V.png)
 4. Fill in an appropriate Account name, Service account ID, and description for the service account and then click Create.
+5. After the Service Account has been created, click on the edit icon next to it on the Credentials Menu
+![Credentials Service Account](https://i.postimg.cc/Vk0jpL2Y/Screenshot-from-2020-09-11-12-55-04.png)
+6. Under the Keys section, click on the "Create new key" button, then make sure that the key type is set to **JSON** (NOT P12).
+![Create New Key](https://i.postimg.cc/Njb5Nhjg/Screenshot-from-2020-09-11-13-08-03.png)
+![Private Key type](https://i.postimg.cc/W1fsFs4J/Screenshot-from-2020-09-11-13-10-15.png)
+7. A JSON key file should now download. Make sure to store that file with the Barnyard repository, but **DO NOT** share the file with anyone outside your team/organization, as it will allow them to modify your part database!
