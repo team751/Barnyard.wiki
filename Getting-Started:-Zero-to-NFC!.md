@@ -35,4 +35,19 @@ Barnyard, at it's NFC core, uses [libnfc](https://github.com/nfc-tools/libnfc) t
 6. Once the libnfc config file has been setup, you'll want to test the connection between the pi and the board. Run `sudo nfc-poll` and try swiping one of your NFC stickers (or anything containing a standard NFC tag like an Amiibo) across the big space on the board. If the input looks something like this and prints out the NFC tag's information, congratulations! You've successfully setup the connection between your board and the pi!
 ![Successful libnfc config](https://i.postimg.cc/3J4v8jHg/scrot-1.png)
 
-If, for some reason you got an error like `error libnfc.driver.pn532_uart pn53x_check_communication error` double check that you've connected your NFC board to your pi correctly (usually this is a result of forgetting to connect the USB cable, or mixing up the TXD and RXD pins).
+If for some reason you got an error like `error libnfc.driver.pn532_uart pn53x_check_communication error` double check that you've connected your NFC board to your pi correctly (usually this is a result of forgetting to connect the USB cable, or mixing up the TXD and RXD pins).
+
+# Setting up Barnyard
+1. Download and unzip the latest Barnyard release zip from the [releases page](https://github.com/team751/Barnyard/releases/).
+2. Open a terminal and install the kivy dependencies by typing in 
+`sudo apt install libsdl2-dev libsdl2-image-dev libsdl2-mixer-dev libsdl2-ttf-dev 
+   pkg-config libgl1-mesa-dev libgles2-mesa-dev 
+   python3-setuptools libgstreamer1.0-dev git-core 
+   gstreamer1.0-plugins-{bad,base,good,ugly} 
+   gstreamer1.0-{omx,alsa} python3-dev libmtdev-dev 
+   xclip xsel libjpeg-dev`.
+3. Afterward, install the Barnyard dependencies by typing in `sudo pip3 install -r <Barnyard Directory>/requirements-pi.txt`, where <Barnyard Directory> is the path of where you extracted the Barnyard release zip (if its in the same directory the terminal is in, you should omit the slash immediately after.
+4. Finally, take the private key file you got from the Google API portal on the first section of the guide, move/drag it into the same directory as your Barnyard install, and rename it to `client_secret.json`.
+5. Now, try running Barnyard by opening a terminal, and typing in `cd <Barnyard Directory>` if you aren't already in the Barnyard install directory, and then try running Barnyard by doing `sudo python3 BarnyardApp.py`.
+6. If you see a screen saying Connected to Google Sheets, Congratulations! You've set up Barnyard successfully and now can start cataloguing parts!
+
