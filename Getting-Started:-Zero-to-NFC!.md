@@ -1,9 +1,9 @@
 **WIP**
 
 # Materials needed
-* A Raspberry Pi (preferably running Raspbian) with a microSD card
+* A Raspberry Pi (preferably running Raspberry Pi OS) with a microSD card
 * A NFC PN532 Reader that supports communication over UART (Here I'm using [Adafruit's PN532 Breakout Board](https://www.adafruit.com/product/364), but you can probably find other cheaper boards on eBay and Amazon)
-* A UART to USB cable (most Serial cables)
+* A UART to USB cable (most Serial cables) if connecting NFC board through USB
 * Raspberry Pi Camera (version shouldn't matter, but I used a v1)
 * A Google Account
 
@@ -21,3 +21,13 @@
 ![Create New Key](https://i.postimg.cc/Njb5Nhjg/Screenshot-from-2020-09-11-13-08-03.png)
 ![Private Key type](https://i.postimg.cc/W1fsFs4J/Screenshot-from-2020-09-11-13-10-15.png)
 7. A JSON key file should now download. Make sure to store that file with the Barnyard repository, but **DO NOT** share the file with anyone outside your team/organization, as it will allow them to modify your part database!
+
+# Setting up the Raspberry Pi, and the libnfc NFC Board
+Barnyard, at it's NFC core, uses [libnfc](https://github.com/nfc-tools/libnfc) to obtain the UIDs from the NTAG213 stickers. [libnfc](https://github.com/nfc-tools/libnfc) is a little complicated to setup, and varies slightly based on the way you are connecting your NFC board. Generally, if you are using a Raspberry Pi, there are two ways to connect the PN532 board: through a UART to USB cable or through the UART GPIO pins. Here we'll be using a UART to USB cable, but if you don't have a UART to USB cable or just want to connect it through the GPIO pins, go to this page to learn more (page still not yet created).
+
+
+1. Setup your Pi and it's microSD card if you haven't already with a OS (Raspberry Pi OS preferably) by flashing it and connecting the appropriate cables to setup Raspberry Pi OS (or whatever OS you are using). If you need help with this, consult [this guide from the Raspberry Pi Foundation](https://projects.raspberrypi.org/en/projects/raspberry-pi-setting-up).
+2. After you've set up Raspberry Pi OS, you'll want to appropriately wire up the PN532 board to the pi using the UART to USB cable. Before using the cable, you must solder on either a header or some breadboard cables to the GND, 5.0V, TXD, and RXD pins by the FTDICABLE section of the board along with a jumper or some sort of small piece of wire to set SEL0 and SEL1 into the OFF state, making the board communicate over UART.
+![PN532 Board](https://i.postimg.cc/Jn286k0q/guideimage.png)
+3. Once you've soldered the appropriate pins, you will want to plug in your USB to UART cable into the appropriate pins. This might vary cable to cable, but generally red goes to 5.0V, black goes to GND, white goes to TXD, and green goes to RXD. However, **make sure to verify it for your cable** in order to prevent mis-wiring that could damage the cable, your pi, and/or the NFC board. When you are done connecting it to the UART to USB cable, connect the USB cable to one of the available USB ports on the Pi.
+4. 
