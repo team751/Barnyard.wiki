@@ -2,7 +2,7 @@
 
 # Materials needed
 * A Raspberry Pi (preferably running Raspberry Pi OS) with a microSD card
-* A NFC PN532 Reader that supports communication over UART (Here I'm using [Adafruit's PN532 Breakout Board](https://www.adafruit.com/product/364), but you can probably find other cheaper boards on eBay and Amazon)
+* A NFC PN532 Reader that supports communication over UART (Here I'm using [Adafruit's PN532 Breakout Board](https://www.adafruit.com/product/364), but you can probably find similar cheaper boards on eBay and Amazon)
 * A UART to USB cable (most Serial cables) if connecting NFC board through USB
 * Raspberry Pi Camera (version shouldn't matter, but I used a v1)
 * A Google Account
